@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - Restaurant Reservation</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Dashboard</h2>
+    <div id="status" class="status"></div>
+    <button onclick="logout()">Logout</button>
+  </div>
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) {
+      document.getElementById('status').innerText = "You are not logged in!";
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 2000);
+    } else {
+      document.getElementById('status').innerText = "Welcome! You are logged in.";
+    }
+    function logout() {
+      localStorage.removeItem('token');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>
